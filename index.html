@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>Padmanabhaswamy — render status</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#14181d; --line:#242b33; --ink:#eef2f6; --muted:#8b97a5;
+    --gold:#e6b64c; --ok:#46c46a; --bad:#e5534b; --warn:#e0a13a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.94);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:baseline;gap:10px;padding:12px 0 8px}
+  .brand h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.01em}
+  .brand .tel{font-size:12px;color:var(--muted)}
+  nav{display:flex;gap:8px;padding-bottom:10px}
+  nav button{flex:1;appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);
+    font:inherit;font-size:14px;padding:10px;border-radius:10px;cursor:pointer}
+  nav button[aria-selected="true"]{background:var(--panel);color:var(--ink);border-color:#3a444f}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .state{font-size:15px;line-height:1.35;color:var(--muted)}
+  .state b{color:var(--ink);font-weight:600}
+  .pct{font-variant-numeric:tabular-nums;font-size:clamp(64px,22vw,128px);line-height:.92;
+    font-weight:700;letter-spacing:-.03em;margin:10px 0 2px}
+  .pct .sign{font-size:.4em;font-weight:600;color:var(--muted);margin-left:4px;vertical-align:super}
+  .pct .dash{color:#3a444f}
+  .bar{height:10px;border-radius:99px;background:#1d232a;overflow:hidden;margin:14px 0 10px}
+  .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .4s ease}
+  .frames{font-variant-numeric:tabular-nums;font-size:17px;color:var(--ink)}
+  .frames span{color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;
+    border-top:1px solid var(--line);padding-top:14px}
+  .grid2 .v{font-variant-numeric:tabular-nums;font-size:clamp(26px,8vw,34px);font-weight:600;margin-top:2px}
+  h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:24px 0 8px;font-weight:600}
+  ul.shots{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  ul.shots li{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--panel);
+    border-bottom:1px solid var(--line);font-size:14px}
+  ul.shots li:last-child{border-bottom:0}
+  ul.shots .id{font-variant-numeric:tabular-nums;color:var(--muted);min-width:2.6em}
+  ul.shots .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  ul.shots .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+  .chip{font-size:11px;letter-spacing:.04em;padding:3px 8px;border-radius:99px;border:1px solid var(--line);
+    color:var(--muted);white-space:nowrap}
+  .chip.done{color:var(--ok);border-color:#1e4030;background:#122117}
+  .chip.rendering{color:var(--gold);border-color:#4a3c14;background:#221c0c}
+  .chip.failed{color:var(--bad);border-color:#4a2321;background:#241313}
+  .chip.pending{color:#6f7b89}
+  .empty{color:var(--muted);font-size:14px;padding:14px;border:1px dashed var(--line);border-radius:12px}
+  .note{font-size:13px;line-height:1.5;color:var(--muted)}
+  .note b{color:var(--ink);font-weight:600}
+  .warnline{margin-top:12px;font-size:13px;color:var(--warn)}
+  .badline{margin-top:12px;font-size:13px;color:var(--bad)}
+  footer{color:#5f6b78;font-size:12px;padding:8px 0 0}
+  /* style board */
+  .quote{margin:16px 0;padding:18px 18px 18px 20px;border-left:3px solid var(--gold);
+    background:#171b20;border-radius:0 12px 12px 0;font-size:17px;line-height:1.5}
+  .quote .src{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
+  figure{margin:16px 0}
+  figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#1b2026}
+  .pair{display:grid;gap:14px}
+  @media(min-width:620px){.pair{grid-template-columns:1fr 1fr;align-items:start}}
+  figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+  figcaption b{color:var(--ink);font-weight:600}
+  ol.rules,ul.plain{margin:0;padding-left:20px}
+  ol.rules li,ul.plain li{font-size:15px;line-height:1.55;margin-bottom:12px}
+  ol.rules b{display:block;color:var(--ink)}
+  ol.rules span{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  td.num{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;width:1%}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+  .scroll table{min-width:420px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <h1>Padmanabhaswamy vaults</h1>
+      <span class="tel">పద్మనాభస్వామి గుడి</span>
+    </div>
+    <nav role="tablist">
+      <button id="tabStatus" role="tab" aria-selected="true">Render status</button>
+      <button id="tabBoard" role="tab" aria-selected="false">Style board</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============ STATUS ============ -->
+  <section id="viewStatus" role="tabpanel">
+    <div class="panel">
+      <div class="state" id="stateLine">Reading status.json…</div>
+      <div class="pct" id="pctBox"><span class="dash">—</span></div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="frames" id="framesLine">—</div>
+      <div class="grid2">
+        <div><div class="k">Elapsed</div><div class="v" id="elapsed">—</div></div>
+        <div><div class="k">Time left</div><div class="v" id="left">—</div></div>
+      </div>
+      <div id="alerts"></div>
+    </div>
+
+    <h2>Shots finished</h2>
+    <ul class="shots" id="doneList"><li><span class="t" style="color:var(--muted)">Nothing yet.</span></li></ul>
+
+    <h2>Not finished yet</h2>
+    <ul class="shots" id="todoList"><li><span class="t" style="color:var(--muted)">—</span></li></ul>
+
+    <h2>This run</h2>
+    <div class="panel" id="runPanel"><div class="note">No run recorded yet.</div></div>
+
+    <footer id="stamp">—</footer>
+  </section>
+
+  <!-- ============ STYLE BOARD ============ -->
+  <section id="viewBoard" role="tabpanel" hidden>
+    <h2>The standard</h2>
+    <div class="quote">
+      "We are not asking for everything to be detailed, but the elements have to fill the frame and the
+      look has to come across. A slightly wider, longer view is acceptable if it renders well and gives
+      the design feel."
+      <span class="src">His latest note on the look. This is the standard the frames are judged against.</span>
+    </div>
+
+    <h2>Our own frames</h2>
+    <div class="pair">
+      <figure>
+        <img src="frames/toy-dual-9x16.jpg" alt="Vertical 9:16 frame: a low-poly temple compound with red roofs, a tiered gopuram, a crowd of small identical figures and a street of colonnades.">
+        <figcaption><b>9:16 — the primary cut.</b> The compound from above the entrance, the tiered gopuram at the centre, hundreds of identical pilgrims on the street, the tank of gold inside the gateway.</figcaption>
+      </figure>
+      <figure>
+        <img src="frames/toy-dual-16x9.jpg" alt="Wide 16:9 frame of the same temple compound from the same camera, showing the surrounding green ground and the street of colonnades.">
+        <figcaption><b>16:9 — the same moment, same scene.</b> Rendered from the same scene file, not rebuilt. The subject survives the crop.</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="margin-top:6px">Honest state of play: <b>the compound in these frames is not the real layout yet.</b> It is being rebuilt from a survey of the actual temple, the fort wall, the tank and the streets around it, so that someone from Thiruvananthapuram recognises the place. Read these as the register and the colour, not as the plan.</p>
+
+    <h2>The six rules of the look</h2>
+    <p class="note">Taken from <b>BRIEF-3D.md</b> in <code>kallaguntaashok/padmanabhaswamy-3d</code>.</p>
+    <ol class="rules">
+      <li><b>Geometry is deliberately simple.</b><span>Boxes, cylinders, cones, lathe shapes, simple extrusions. No photoreal surface work, no grime, no surface detail that exists only to look expensive. Nobody mistakes it for a photograph, and that is the point.</span></li>
+      <li><b>Detail comes from real photographs pasted into the 3D space.</b><span>Shoot or source the photograph, cut it out, put it on a flat plane with a soft contact shadow, and let the camera drift past it. One photograph per shot. Place an object; never texture a whole wall with a photograph.</span></li>
+      <li><b>Labels are physical signs inside the set, not captions on screen.</b><span>A board bolted to a wall, a painted numeral on a door, a plaque on a stand. Small Telugu captions may also run on top, but the signage is what carries the naming.</span></li>
+      <li><b>Numbers are shown as physical piles with a scale reference.</b><span>The pile is the number, one unit of the thing sits in front of it for scale, and the shot sits long enough for the comparison to land.</span></li>
+      <li><b>Scale comes from repetition, not from detail.</b><span>Hundreds of identical figures, identical size, identical spacing, no jitter, no random rotation, plus one lone figure. The moment they differ, the crowd reads as chaos instead of scale.</span></li>
+      <li><b>The camera is slow.</b><span>A dolly forward, a slow drift sideways, a slow orbit of a few degrees. Nothing fast, nothing clever, no cuts on the beat. If a move can be noticed as a move, it is too fast.</span></li>
+    </ol>
+
+    <h2>Colour and light</h2>
+    <div class="panel"><p class="note" style="margin:0">Flat saturated colours, soft even light, no dramatic shadows, a <b>dark ground under bright buildings</b>. Small palette: warm stone and gold inside, pale sky and grey stone outside, one saturated accent for metal. Light comes from everywhere at once — no key light, no rim, no long shadow. Keep the background simple: sky, flat ground, or a dark field, with no clutter behind the subject.</p></div>
+
+    <h2>Both ratios off one scene</h2>
+    <div class="panel"><p class="note" style="margin:0">Every visual item renders in 9:16 (1080×1920) and 16:9 (1920×1080) from the same scene, without being rebuilt. <b>9:16 is the primary cut</b> and 16:9 the second. A shot that only works in one of them is a failed shot: the subject, the crowd and the signage have to survive the horizontal crop and stay readable. Nothing that carries meaning may sit in the part of the frame only one ratio has.</p></div>
+
+    <h2>What each shot is</h2>
+    <p class="note">The working set: seventeen stills from our own scene, each covering shots of the 9:16 list. The live shot list itself comes from the renderer and shows on the status view.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Shots</th><th>What it shows</th></tr></thead>
+        <tbody>
+          <tr><td class="num">01, 05, 48</td><td>The approach street between the colonnades, the gopuram closing the far end.</td></tr>
+          <tr><td class="num">02, 03, 08</td><td>The outer courtyard, the golden flagstaff in front of the gopuram, the colonnade running away to the left.</td></tr>
+          <tr><td class="num">01, 06</td><td>Pilgrims crossing the courtyard toward the gopuram, one figure carrying a pot on the head.</td></tr>
+          <tr><td class="num">07</td><td>The seven-storey gopuram from its foot, filling the frame, gold finials against the sky.</td></tr>
+          <tr><td class="num">09</td><td>The Padmatirtham tank: steps down to the water, mandapas, the gopuram beyond the far wall.</td></tr>
+          <tr><td class="num">11</td><td>All six chambers from above in one frame, the doors lit in the order they were opened.</td></tr>
+          <tr><td class="num">18</td><td>Chamber 1: sacks of coins spilling across the floor, stacked coin columns, two brass bowls, one lamp.</td></tr>
+          <tr><td class="num">29</td><td>Chamber 2: gold chains hanging on wall pegs, coils on the floor, one run trailing to a stone chest.</td></tr>
+          <tr><td class="num">26</td><td>Chamber 3: four gold crowns, a gold cup, a folded cloth on a stone bench, two wooden chests.</td></tr>
+          <tr><td class="num">—</td><td>Chamber 4: gold vessels of every size, one large pot in the centre, a few terracotta pieces for contrast.</td></tr>
+          <tr><td class="num">—</td><td>Chamber 5: a stack of gold bars against a heap of coins, four chests, one open and full of coins.</td></tr>
+          <tr><td class="num">41</td><td>The sealed door inside the chamber: a gold serpent coiled through the ring, warm light down the seam.</td></tr>
+          <tr><td class="num">22</td><td>One gold chain coiled alone on a plain stone ground.</td></tr>
+          <tr><td class="num">23</td><td>One gold crown alone on a plain stone ground.</td></tr>
+          <tr><td class="num">24</td><td>One gold coin alone on a plain stone ground, at ground level.</td></tr>
+          <tr><td class="num">25</td><td>One cloth sack spilling coins onto a plain stone ground.</td></tr>
+          <tr><td class="num">—</td><td>One gold vessel alone on a plain stone ground.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Where the frames still fall short</h2>
+    <div class="panel"><ul class="plain" style="margin:0">
+      <li>The gopuram and the chamber walls still carry sculpted and textured detail. Keep the gopuram's repetition, since the motif is the subject; do not extend it to walls, floors and props.</li>
+      <li>There is no photographic insert anywhere yet. That is the largest gap between these frames and the look the brief asks for.</li>
+      <li>The crowd is thin: about a dozen figures where the compound needs many times that, at even spacing, before it reads at its real size.</li>
+    </ul></div>
+
+    <footer>Rules and gaps quoted from BRIEF-3D.md. Frames from our own scene.</footer>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var POLL_MS = 3000;
+  var state = { data:null, fetchedAt:0, error:null };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function pad(n){ return (n<10?"0":"")+n; }
+  function fmtDur(s){
+    if (s === null || s === undefined || !isFinite(s) || s < 0) return "—";
+    s = Math.round(s);
+    var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+    if (h > 0) return h+"h "+pad(m)+"m";
+    if (m > 0) return m+"m "+pad(sec)+"s";
+    return sec+"s";
+  }
+  function ago(ts){
+    var s = Math.round((Date.now()-ts)/1000);
+    if (s < 5) return "just now";
+    if (s < 90) return s+"s ago";
+    return Math.round(s/60)+"m ago";
+  }
+  function chip(text, cls){
+    var el = document.createElement("span");
+    el.className = "chip " + (cls||"");
+    el.textContent = text;
+    return el;
+  }
+  function row(shot, extra){
+    var li = document.createElement("li");
+    var id = document.createElement("span"); id.className="id"; id.textContent = shot.id || "";
+    var t = document.createElement("span"); t.className="t"; t.textContent = shot.title || shot.note || "";
+    li.appendChild(id); li.appendChild(t);
+    if (shot.frames) {
+      var n = document.createElement("span"); n.className="n";
+      n.textContent = (shot.frames_done||0) + "/" + shot.frames;
+      li.appendChild(n);
+    }
+    if (extra) li.appendChild(extra);
+    li.appendChild(chip(shot.state || "pending", shot.state));
+    return li;
+  }
+
+  function render(){
+    var d = state.data;
+
+    if (!d) {
+      $("stateLine").innerHTML = state.error
+        ? "<b>Can't read status.json.</b> " + state.error
+        : "Reading status.json…";
+      $("pctBox").innerHTML = '<span class="dash">—</span>';
+      $("barFill").style.width = "0%";
+      $("framesLine").textContent = "—";
+      $("elapsed").textContent = "—";
+      $("left").textContent = "—";
+      $("stamp").textContent = "no data yet";
+      return;
+    }
+
+    var run = d.run || {};
+    var cur = d.current || null;
+    var shots = Array.isArray(d.shots) ? d.shots : [];
+    var alerts = [];
+
+    // ---- hero ----
+    if (cur) {
+      var done = cur.frames_done || 0, total = cur.frames || 0;
+      var pct = total ? Math.min(100, Math.floor(done*100/total)) : 0;
+      var started = cur.started_at ? Date.parse(cur.started_at) : 0;
+      var elapsed = started ? (Date.now()-started)/1000 : (cur.elapsed_s || 0);
+      var left = null;
+      if (done > 0 && elapsed > 0 && total > 0) left = elapsed/done*(total-done);
+      else if (typeof cur.eta_s === "number") left = cur.eta_s;
+
+      $("stateLine").innerHTML = "Rendering <b>shot " + (cur.shot||"?") + "</b>" +
+        (cur.title ? " — " + cur.title : "") +
+        (cur.register ? ' <span class="chip">' + cur.register + "</span>" : "");
+      $("pctBox").innerHTML = '<span id="pctNum">' + pct + '</span><span class="sign">%</span>';
+      $("barFill").style.width = pct + "%";
+      $("framesLine").innerHTML = done + " <span>of</span> " + total + " <span>frames</span>" +
+        (run.fps ? ' <span>· ' + run.fps + " fps</span>" : "");
+      $("elapsed").textContent = fmtDur(elapsed);
+      $("left").textContent = left === null ? "—" : fmtDur(left);
+    } else {
+      var finished = (run.state === "done" || run.state === "failed");
+      var label = "Nothing is rendering right now.";
+      if (run.state === "done") label = "This run is finished. Nothing is rendering now.";
+      else if (run.state === "failed") label = "This run stopped on a failed shot. Nothing is rendering now.";
+      $("stateLine").innerHTML = "<b>" + label + "</b>" +
+        '<div style="margin-top:6px;font-size:13px">This page updates itself as soon as the renderer writes status.json.</div>';
+      $("pctBox").innerHTML = '<span class="dash">idle</span>';
+      $("barFill").style.width = "0%";
+      var tot = run.frame_total || 0, dn = run.frame_done || 0;
+      $("framesLine").innerHTML = tot ? (dn + " <span>of</span> " + tot + " <span>frames done in this run</span>") : '<span>no frames counted</span>';
+      $("elapsed").textContent = fmtDur(run.elapsed_s);
+      $("left").textContent = "—";
+    }
+
+    // ---- alerts ----
+    if (state.fetchedAt && Date.now()-state.fetchedAt > 90000)
+      alerts.push(['warnline', "This page has not reached status.json for " + ago(state.fetchedAt) + ". The renderer may have stopped, or the file stopped being pushed."]);
+    if (d.updated_at) {
+      var upd = Date.parse(d.updated_at);
+      if (upd && Date.now()-upd > 120000)
+        alerts.push(['warnline', "status.json was last written " + ago(upd) + "."]);
+    }
+    if (run.state === "failed")
+      alerts.push(['badline', "Run marked failed" + (run.note ? ": " + run.note : ".")]);
+    var alertsEl = $("alerts");
+    alertsEl.innerHTML = "";
+    alerts.forEach(function(a){
+      var p = document.createElement("div");
+      p.className = a[0]; p.textContent = a[1];
+      alertsEl.appendChild(p);
+    });
+
+    // ---- shot lists ----
+    var doneList = $("doneList"), todoList = $("todoList");
+    doneList.innerHTML = ""; todoList.innerHTML = "";
+    var finishedShots = shots.filter(function(s){ return s.state === "done" || s.state === "failed"; });
+    var pendingShots = shots.filter(function(s){ return s.state !== "done" && s.state !== "failed"; });
+    if (!finishedShots.length) {
+      doneList.innerHTML = '<li><span class="t" style="color:var(--muted)">Nothing finished yet.</span></li>';
+    } else {
+      finishedShots.forEach(function(s){
+        var extra = null;
+        if (s.duration_s) {
+          extra = document.createElement("span");
+          extra.className = "n"; extra.textContent = fmtDur(s.duration_s);
+        }
+        doneList.appendChild(row(s, extra));
+      });
+    }
+    if (!pendingShots.length) {
+      todoList.innerHTML = '<li><span class="t" style="color:var(--muted)">' +
+        (shots.length ? "Nothing left in this run." : "No shot list in status.json yet.") + '</span></li>';
+    } else {
+      pendingShots.forEach(function(s){ todoList.appendChild(row(s, null)); });
+    }
+
+    // ---- run panel ----
+    var rp = $("runPanel");
+    var bits = [];
+    if (run.id) bits.push(["Run", run.id]);
+    if (run.aspect) bits.push(["Aspect", run.aspect]);
+    if (shots.length) {
+      var dn2 = shots.filter(function(s){return s.state==="done";}).length;
+      var fl = shots.filter(function(s){return s.state==="failed";}).length;
+      bits.push(["Shots done", dn2 + " of " + shots.length + (fl ? " · " + fl + " failed" : "")]);
+    }
+    if (run.note) bits.push(["Note", run.note]);
+    if (run.started_at) bits.push(["Started", new Date(run.started_at).toLocaleString()]);
+    if (run.finished_at) bits.push(["Finished", new Date(run.finished_at).toLocaleString()]);
+    if (typeof run.frame_total === "number") bits.push(["Frames in run", (run.frame_done||0) + " of " + run.frame_total]);
+    if (!bits.length) {
+      rp.innerHTML = '<div class="note">No run recorded yet. The renderer writes this file when it starts.</div>';
+    } else {
+      rp.innerHTML = bits.map(function(b){
+        return '<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px">' +
+          '<span style="color:var(--muted)">' + b[0] + '</span><span style="text-align:right">' + b[1] + '</span></div>';
+      }).join("");
+    }
+
+    $("stamp").textContent = "status.json written " + (d.updated_at ? ago(Date.parse(d.updated_at)) : "at an unknown time") +
+      " · checked " + ago(state.fetchedAt) + " · refreshing every " + (POLL_MS/1000) + "s";
+  }
+
+  function poll(){
+    fetch("status.json?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function(j){ state.data = j; state.fetchedAt = Date.now(); state.error = null; render(); })
+      .catch(function(e){ state.error = e.message; if (!state.data) state.fetchedAt = state.fetchedAt || Date.now(); render(); });
+  }
+
+  // tabs
+  var tabStatus = $("tabStatus"), tabBoard = $("tabBoard");
+  function show(which){
+    var isStatus = which === "status";
+    tabStatus.setAttribute("aria-selected", isStatus ? "true" : "false");
+    tabBoard.setAttribute("aria-selected", isStatus ? "false" : "true");
+    $("viewStatus").hidden = !isStatus;
+    $("viewBoard").hidden = isStatus;
+    try { location.hash = isStatus ? "" : "style"; } catch(e){}
+    if (isStatus) window.scrollTo(0,0);
+  }
+  tabStatus.addEventListener("click", function(){ show("status"); });
+  tabBoard.addEventListener("click", function(){ show("board"); });
+  if (location.hash === "#style" || location.hash === "#board") show("board");
+
+  // local clock keeps elapsed/ETA moving between polls
+  setInterval(render, 1000);
+  poll();
+  setInterval(poll, POLL_MS);
+})();
+</script>
+</body>
+</html>

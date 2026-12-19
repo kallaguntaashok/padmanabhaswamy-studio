@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-19T23:19:00.000+05:30",
+  "run": {
+    "id": null,
+    "state": "idle",
+    "note": "No run has been written yet. This file is what the renderer updates: node render-status.mjs start --shot S01 --frames 144.",
+    "started_at": null,
+    "finished_at": null,
+    "aspect": "9:16",
+    "fps": 30,
+    "shot_count": 0,
+    "frame_total": 0,
+    "frame_done": 0,
+    "elapsed_s": null
+  },
+  "current": null,
+  "shots": []
+}
