@@ -304,10 +304,11 @@
     // ---- alerts ----
     if (state.fetchedAt && Date.now()-state.fetchedAt > 90000)
       alerts.push(['warnline', "This page has not reached status.json for " + ago(state.fetchedAt) + ". The renderer may have stopped, or the file stopped being pushed."]);
-    if (d.updated_at) {
+    // only a run in progress makes an old file suspicious; an idle file is meant to sit still
+    if (d.updated_at && (cur || run.state === "rendering")) {
       var upd = Date.parse(d.updated_at);
       if (upd && Date.now()-upd > 120000)
-        alerts.push(['warnline', "status.json was last written " + ago(upd) + "."]);
+        alerts.push(['warnline', "status.json was last written " + ago(upd) + ". A render in progress should be writing it more often than that."]);
     }
     if (run.state === "failed")
       alerts.push(['badline', "Run marked failed" + (run.note ? ": " + run.note : ".")]);
