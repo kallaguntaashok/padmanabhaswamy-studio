@@ -9,7 +9,7 @@ One page for the Padmanabhaswamy vaults film: **render status** on one tab, the 
 
 **Render status.** Reads `status.json` from this repo and shows which shot is rendering, how many frames of how many, a percentage, elapsed time, the estimated time left, and the shots already finished with their state. It polls every 3 seconds, so a page left open on a phone updates itself. When nothing is rendering it says so in words instead of showing zeros. If `status.json` stops being written it says that too, rather than showing a stale percentage as if it were live.
 
-**Style board.** The direction in one place: his note on the standard, our own 9:16 and 16:9 frames of the same moment, the six rules of the look (quoted from `BRIEF-3D.md` in `kallaguntaashok/padmanabhaswamy-3d`), the colour and light rule, the both-ratios-from-one-scene requirement, what each shot in the working set is, and the three places the current frames still fall short.
+**Style board.** The direction in one place: his note on the standard; two 9:16 frames from the current pass, labelled honestly as two shots rather than a ratio pair because the 16:9 of this pass has not been rendered; the rules of the look, from `BRIEF-3D.md` in `kallaguntaashok/padmanabhaswamy-3d` plus the direction he set tonight (no red anywhere; not a slideshow, every shot is real 3D that moves); colour and light; build from the reference images, not the video; the both-ratios-from-one-scene requirement; and what each shot in the working set is. Under the frames it says plainly that the compound's layout is real, measured from OpenStreetMap, but the look is still being corrected, so these are work in progress.
 
 ## How the renderer writes status
 

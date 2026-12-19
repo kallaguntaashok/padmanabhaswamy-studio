@@ -131,25 +131,28 @@
       "We are not asking for everything to be detailed, but the elements have to fill the frame and the
       look has to come across. A slightly wider, longer view is acceptable if it renders well and gives
       the design feel."
-      <span class="src">His latest note on the look. This is the standard the frames are judged against.</span>
+      <span class="src">His note on the look. This is the standard the frames are judged against.</span>
     </div>
 
     <h2>Our own frames</h2>
+    <p class="note">Both are 9:16 from the current pass. <b>The 16:9 of this pass has not been rendered yet</b>, so this is two shots, not a ratio pair.</p>
     <div class="pair">
       <figure>
-        <img src="frames/toy-dual-9x16.jpg" alt="Vertical 9:16 frame: a low-poly temple compound with red roofs, a tiered gopuram, a crowd of small identical figures and a street of colonnades.">
-        <figcaption><b>9:16, the primary cut.</b> The compound from above the entrance, the tiered gopuram at the centre, hundreds of identical pilgrims on the street, the tank of gold inside the gateway.</figcaption>
+        <img src="frames/shot01-approach-street-9x16.jpg" alt="Vertical frame of the approach street: a road between rows of trees, a colonnade, grey-blue shop blocks and the white temple wall in the foreground.">
+        <figcaption><b>Shot 01, 9:16.</b> The approach street: the road, the trees, the colonnade and the grey-blue town blocks, with the white temple wall in the foreground.</figcaption>
       </figure>
       <figure>
-        <img src="frames/toy-dual-16x9.jpg" alt="Wide 16:9 frame of the same temple compound from the same camera, showing the surrounding green ground and the street of colonnades.">
-        <figcaption><b>16:9, the same moment, same scene.</b> Rendered from the same scene file, not rebuilt. The subject survives the crop.</figcaption>
+        <img src="frames/shot02-compound-9x16.jpg" alt="Vertical frame of the temple compound from above: white walls, a gold-roofed sanctum, the tank, and a town of cream, stone and grey blocks around it.">
+        <figcaption><b>Shot 02, 9:16.</b> The compound from above: the white walls, the gold-roofed sanctum, the tank, and the town around it in cream, stone and grey.</figcaption>
       </figure>
     </div>
-    <p class="note" style="margin-top:6px">Honest state of play: <b>the compound in these frames is not the real layout yet.</b> It is being rebuilt from a survey of the actual temple, the fort wall, the tank and the streets around it, so that someone from Thiruvananthapuram recognises the place. Read these as the register and the colour, not as the plan.</p>
+    <p class="note">Straight about where these stand: <b>the compound's layout is real, measured from OpenStreetMap.</b> The look is still being corrected, so these are work in progress and not the final frames.</p>
 
-    <h2>The six rules of the look</h2>
-    <p class="note">Taken from <b>BRIEF-3D.md</b> in <code>kallaguntaashok/padmanabhaswamy-3d</code>.</p>
+    <h2>The rules of the look</h2>
+    <p class="note">From <b>BRIEF-3D.md</b> in <code>kallaguntaashok/padmanabhaswamy-3d</code>, plus the direction he set tonight.</p>
     <ol class="rules">
+      <li><b>No red anywhere.</b><span>Not in the temple compound and not in the town. The temple is white and gold and is the only warm thing in the frame. Houses are cream and stone with grey or slate roofs, shops are a darker blue-grey, and the crowd is one single colour.</span></li>
+      <li><b>Not a slideshow.</b><span>Every shot is real 3D that moves: the camera moves and something inside the frame moves too. A still with a slow push over it is not a shot.</span></li>
       <li><b>Geometry is deliberately simple.</b><span>Boxes, cylinders, cones, lathe shapes, simple extrusions. No photoreal surface work, no grime, no surface detail that exists only to look expensive. Nobody mistakes it for a photograph, and that is the point.</span></li>
       <li><b>Detail comes from real photographs pasted into the 3D space.</b><span>Shoot or source the photograph, cut it out, put it on a flat plane with a soft contact shadow, and let the camera drift past it. One photograph per shot. Place an object; never texture a whole wall with a photograph.</span></li>
       <li><b>Labels are physical signs inside the set, not captions on screen.</b><span>A board bolted to a wall, a painted numeral on a door, a plaque on a stand. Small Telugu captions may also run on top, but the signage is what carries the naming.</span></li>
@@ -159,10 +162,13 @@
     </ol>
 
     <h2>Colour and light</h2>
-    <div class="panel"><p class="note" style="margin:0">Flat saturated colours, soft even light, no dramatic shadows, a <b>dark ground under bright buildings</b>. Small palette: warm stone and gold inside, pale sky and grey stone outside, one saturated accent for metal. Light comes from everywhere at once. No key light, no rim, no long shadow. Keep the background simple: sky, flat ground, or a dark field, with no clutter behind the subject.</p></div>
+    <div class="panel"><p class="note" style="margin:0">Flat saturated colour, soft even light, no dramatic shadows, a <b>dark ground under bright buildings</b>. <b>No red anywhere</b>: the temple is white and gold and is the only warm thing in the frame, houses are cream and stone with grey or slate roofs, shops are a darker blue-grey, and the crowd is one single colour. Light comes from everywhere at once. No key light, no rim, no long shadow. Keep the background simple: sky, flat ground or a dark field, with no clutter behind the subject.</p></div>
+
+    <h2>Build from the reference images, not the video</h2>
+    <div class="panel"><p class="note" style="margin:0">The seventeen frames in <code>kallaguntaashok/padmanabhaswamy-3d</code> are the visual specification. Build from those stills, not from the reference videos: the frames are what the look gets judged against.</p></div>
 
     <h2>Both ratios off one scene</h2>
-    <div class="panel"><p class="note" style="margin:0">Every visual item renders in 9:16 (1080×1920) and 16:9 (1920×1080) from the same scene, without being rebuilt. <b>9:16 is the primary cut</b> and 16:9 the second. A shot that only works in one of them is a failed shot: the subject, the crowd and the signage have to survive the horizontal crop and stay readable. Nothing that carries meaning may sit in the part of the frame only one ratio has.</p></div>
+    <div class="panel"><p class="note" style="margin:0">Every visual item renders in 9:16 (1080&times;1920) and 16:9 (1920&times;1080) from the same scene, without being rebuilt. <b>9:16 is the primary cut</b> and 16:9 the second. A shot that only works in one of them is a failed shot: the subject, the crowd and the signage have to survive the horizontal crop and stay readable. Nothing that carries meaning may sit in the part of the frame only one ratio has. <b>This pass has been rendered in 9:16 only so far.</b></p></div>
 
     <h2>What each shot is</h2>
     <p class="note">The working set: seventeen stills from our own scene, each covering shots of the 9:16 list. The live shot list itself comes from the renderer and shows on the status view.</p>
@@ -179,26 +185,19 @@
           <tr><td class="num">18</td><td>Chamber 1: sacks of coins spilling across the floor, stacked coin columns, two brass bowls, one lamp.</td></tr>
           <tr><td class="num">29</td><td>Chamber 2: gold chains hanging on wall pegs, coils on the floor, one run trailing to a stone chest.</td></tr>
           <tr><td class="num">26</td><td>Chamber 3: four gold crowns, a gold cup, a folded cloth on a stone bench, two wooden chests.</td></tr>
-          <tr><td class="num">—</td><td>Chamber 4: gold vessels of every size, one large pot in the centre, a few terracotta pieces for contrast.</td></tr>
-          <tr><td class="num">—</td><td>Chamber 5: a stack of gold bars against a heap of coins, four chests, one open and full of coins.</td></tr>
+          <tr><td class="num">-</td><td>Chamber 4: gold vessels of every size, one large pot in the centre, a few terracotta pieces for contrast.</td></tr>
+          <tr><td class="num">-</td><td>Chamber 5: a stack of gold bars against a heap of coins, four chests, one open and full of coins.</td></tr>
           <tr><td class="num">41</td><td>The sealed door inside the chamber: a gold serpent coiled through the ring, warm light down the seam.</td></tr>
           <tr><td class="num">22</td><td>One gold chain coiled alone on a plain stone ground.</td></tr>
           <tr><td class="num">23</td><td>One gold crown alone on a plain stone ground.</td></tr>
           <tr><td class="num">24</td><td>One gold coin alone on a plain stone ground, at ground level.</td></tr>
           <tr><td class="num">25</td><td>One cloth sack spilling coins onto a plain stone ground.</td></tr>
-          <tr><td class="num">—</td><td>One gold vessel alone on a plain stone ground.</td></tr>
+          <tr><td class="num">-</td><td>One gold vessel alone on a plain stone ground.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Where the frames still fall short</h2>
-    <div class="panel"><ul class="plain" style="margin:0">
-      <li>The gopuram and the chamber walls still carry sculpted and textured detail. Keep the gopuram's repetition, since the motif is the subject; do not extend it to walls, floors and props.</li>
-      <li>There is no photographic insert anywhere yet. That is the largest gap between these frames and the look the brief asks for.</li>
-      <li>The crowd is thin: about a dozen figures where the compound needs many times that, at even spacing, before it reads at its real size.</li>
-    </ul></div>
-
-    <footer>Rules and gaps quoted from BRIEF-3D.md. Frames from our own scene.</footer>
+    <footer>Rules from BRIEF-3D.md and tonight's direction. Frames from our own scene.</footer>
   </section>
 </main>
 
