@@ -80,9 +80,13 @@ Flags that work on any command: `--out status.json` (path), `--fps 30`, `--aspec
 
 The page computes elapsed and time-left from `current.started_at` and the frame count, and keeps ticking locally between polls, so the numbers move even when the file is only pushed every half minute.
 
-### Freshness, plainly
+### Freshness, plainly, with the numbers measured
 
-The page can only be as current as `status.json` on GitHub. The poll is every 3 seconds, but a browser fetch only sees a new file once the renderer has written it **and pushed it**. Push every 15–30 seconds for a page that feels live; once a minute is fine for a long render. GitHub Pages caches static files briefly, so the page adds a cache-busting query string on every poll.
+The page polls every 3 seconds, but it can only be as current as `status.json` on GitHub, so a change appears when the renderer has written the file **and pushed it**, and the Pages deploy has finished. Measured on this repo: a pushed change reached the live URL in **46 seconds**, with the CDN serving it fresh at age 0.
+
+So the real cadence is the push cadence plus about a minute. Push every 30–60 seconds and the page trails the render by roughly a minute and a half. Pushing every frame would do nothing except queue deploys, so don't.
+
+GitHub Pages sends `Cache-Control: max-age=600` and its CDN ignores both query strings and `no-cache` request headers, so no fetch trick makes it fresher than the deploy. That is why the page shows how long ago `status.json` was written, and warns when that goes past two minutes.
 
 ## Publishing
 

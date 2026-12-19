@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T17:51:03.000Z",
+  "updated_at": "2026-12-19T23:19:00.000+05:30",
   "run": {
     "id": null,
     "state": "idle",
-    "note": "cache test 2026-12-19T17:51:03.000Z",
+    "note": "No run has been written yet. This file is what the renderer updates: node render-status.mjs start --shot S01 --frames 144.",
     "started_at": null,
     "finished_at": null,
     "aspect": "9:16",
