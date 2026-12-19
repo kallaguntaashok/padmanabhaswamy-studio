@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
-<title>Padmanabhaswamy — render status</title>
+<title>Padmanabhaswamy render status</title>
 <style>
   :root{
     --bg:#0b0d10; --panel:#14181d; --line:#242b33; --ink:#eef2f6; --muted:#8b97a5;
@@ -138,11 +138,11 @@
     <div class="pair">
       <figure>
         <img src="frames/toy-dual-9x16.jpg" alt="Vertical 9:16 frame: a low-poly temple compound with red roofs, a tiered gopuram, a crowd of small identical figures and a street of colonnades.">
-        <figcaption><b>9:16 — the primary cut.</b> The compound from above the entrance, the tiered gopuram at the centre, hundreds of identical pilgrims on the street, the tank of gold inside the gateway.</figcaption>
+        <figcaption><b>9:16, the primary cut.</b> The compound from above the entrance, the tiered gopuram at the centre, hundreds of identical pilgrims on the street, the tank of gold inside the gateway.</figcaption>
       </figure>
       <figure>
         <img src="frames/toy-dual-16x9.jpg" alt="Wide 16:9 frame of the same temple compound from the same camera, showing the surrounding green ground and the street of colonnades.">
-        <figcaption><b>16:9 — the same moment, same scene.</b> Rendered from the same scene file, not rebuilt. The subject survives the crop.</figcaption>
+        <figcaption><b>16:9, the same moment, same scene.</b> Rendered from the same scene file, not rebuilt. The subject survives the crop.</figcaption>
       </figure>
     </div>
     <p class="note" style="margin-top:6px">Honest state of play: <b>the compound in these frames is not the real layout yet.</b> It is being rebuilt from a survey of the actual temple, the fort wall, the tank and the streets around it, so that someone from Thiruvananthapuram recognises the place. Read these as the register and the colour, not as the plan.</p>
@@ -159,7 +159,7 @@
     </ol>
 
     <h2>Colour and light</h2>
-    <div class="panel"><p class="note" style="margin:0">Flat saturated colours, soft even light, no dramatic shadows, a <b>dark ground under bright buildings</b>. Small palette: warm stone and gold inside, pale sky and grey stone outside, one saturated accent for metal. Light comes from everywhere at once — no key light, no rim, no long shadow. Keep the background simple: sky, flat ground, or a dark field, with no clutter behind the subject.</p></div>
+    <div class="panel"><p class="note" style="margin:0">Flat saturated colours, soft even light, no dramatic shadows, a <b>dark ground under bright buildings</b>. Small palette: warm stone and gold inside, pale sky and grey stone outside, one saturated accent for metal. Light comes from everywhere at once. No key light, no rim, no long shadow. Keep the background simple: sky, flat ground, or a dark field, with no clutter behind the subject.</p></div>
 
     <h2>Both ratios off one scene</h2>
     <div class="panel"><p class="note" style="margin:0">Every visual item renders in 9:16 (1080×1920) and 16:9 (1920×1080) from the same scene, without being rebuilt. <b>9:16 is the primary cut</b> and 16:9 the second. A shot that only works in one of them is a failed shot: the subject, the crowd and the signage have to survive the horizontal crop and stay readable. Nothing that carries meaning may sit in the part of the frame only one ratio has.</p></div>
@@ -278,7 +278,7 @@
       else if (typeof cur.eta_s === "number") left = cur.eta_s;
 
       $("stateLine").innerHTML = "Rendering <b>shot " + (cur.shot||"?") + "</b>" +
-        (cur.title ? " — " + cur.title : "") +
+        (cur.title ? " · " + cur.title : "") +
         (cur.register ? ' <span class="chip">' + cur.register + "</span>" : "");
       $("pctBox").innerHTML = '<span id="pctNum">' + pct + '</span><span class="sign">%</span>';
       $("barFill").style.width = pct + "%";

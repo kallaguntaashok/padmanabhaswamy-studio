@@ -92,8 +92,8 @@ GitHub Pages sends `Cache-Control: max-age=600` and its CDN ignores both query s
 
 GitHub Pages serves the repo root of `main`:
 
-- `index.html`, `frames/` (the two style-board images), `status.json` — the site.
-- `render-status.mjs`, `README.md` — not part of the page, but they live here so the pipeline and the page are one repo.
+- `index.html`, `frames/` (the two style-board images), `status.json`: the site.
+- `render-status.mjs`, `README.md`: not part of the page, but they live here so the pipeline and the page are one repo.
 
 To update the page, commit and push to `main`. Nothing else to run.
 
